@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eco Lab · Laboratorio ambiental</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<style>
+:root{--verde:#0f8a4f;--verde-o:#0a5c36;--verde-c:#e3f6ec;--azul:#0b6fb8;--azul-o:#094a7c;--azul-c:#e1f0fb;--blanco:#fff;--fondo:#f4faf8;--texto:#12303a;--suave:#5b7580;--linea:#d3e6e1;--rojo:#c0392b}
+@media(prefers-color-scheme:dark){:root{--fondo:#0c1b1f;--blanco:#12272c;--texto:#e8f3f1;--suave:#9bb5bb;--linea:#244148;--verde-c:#123a2a;--azul-c:#10324a}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--fondo);color:var(--texto);line-height:1.5;padding-bottom:env(safe-area-inset-bottom,0px)}
+header{background:linear-gradient(120deg,var(--verde-o),var(--verde) 45%,var(--azul));color:#fff;padding:calc(1.4rem + env(safe-area-inset-top,0px)) 1rem 4.2rem;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:44px;background:var(--fondo);clip-path:ellipse(75% 100% at 50% 100%)}
+.wrap{max-width:980px;margin:0 auto}
+.marca{display:flex;align-items:center;gap:.8rem}
+.logo{font-size:2.4rem;background:#fff3;border-radius:16px;width:62px;height:62px;display:grid;place-items:center}
+h1{margin:0;font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:-.5px}
+header p{margin:.2rem 0 0;opacity:.92}
+main{max-width:980px;margin:-2.8rem auto 3rem;padding:0 1rem;position:relative;z-index:1}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;background:var(--blanco);padding:.5rem;border-radius:18px;box-shadow:0 6px 24px #0a5c3622;margin-bottom:1rem}
+nav button{border:0;background:transparent;color:var(--suave);font:inherit;font-weight:600;padding:.8rem .3rem;border-radius:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.1rem;min-height:56px}
+nav button span{font-size:1.4rem}
+nav button.on{background:linear-gradient(135deg,var(--verde),var(--azul));color:#fff}
+section{display:none;background:var(--blanco);border-radius:20px;padding:1.2rem;box-shadow:0 6px 24px #0a5c3618;border:1px solid var(--linea)}
+section.on{display:block}
+h2{margin:.1rem 0 .8rem;color:var(--verde-o)}
+@media(prefers-color-scheme:dark){h2{color:#6fe0a6}}
+.medios{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-bottom:1rem}
+.medio{border:2px solid var(--linea);background:var(--blanco);color:var(--texto);border-radius:16px;padding:.8rem .3rem;font:inherit;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.2rem;min-height:84px}
+.medio span{font-size:2rem}
+.medio.on{border-color:var(--verde);background:var(--verde-c)}
+.medio[data-m=agua].on{border-color:var(--azul);background:var(--azul-c)}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem}
+label{display:flex;flex-direction:column;font-weight:600;font-size:.9rem;gap:.25rem}
+label small{font-weight:400;color:var(--suave)}
+input,select,textarea{font:inherit;padding:.7rem;border:1.5px solid var(--linea);border-radius:10px;background:var(--blanco);color:var(--texto);width:100%;min-height:46px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid var(--azul);outline-offset:1px}
+.btn{border:0;border-radius:12px;padding:.8rem 1.2rem;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--verde),var(--azul));min-height:48px}
+.btn.sec{background:var(--azul-c);color:var(--azul-o)}
+@media(prefers-color-scheme:dark){.btn.sec{color:#9dd3fb}}
+.btn.pel{background:#fdecea;color:var(--rojo)}
+.fila{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.tabla{overflow-x:auto;margin-top:1rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{padding:.55rem;border-bottom:1px solid var(--linea);text-align:left}
+th{background:var(--verde-c);color:var(--verde-o)}
+@media(prefers-color-scheme:dark){th{color:#6fe0a6}}
+.vacio{text-align:center;color:var(--suave);padding:1.5rem}
+.aviso{padding:.7rem 1rem;border-radius:12px;background:var(--azul-c);margin-top:.8rem;font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin-top:1rem}
+.stat{background:var(--verde-c);border-radius:14px;padding:.7rem;text-align:center}
+.stat b{display:block;font-size:1.4rem;color:var(--verde-o)}
+@media(prefers-color-scheme:dark){.stat b{color:#6fe0a6}}
+.grafico{margin-top:1rem;overflow-x:auto}
+svg text{fill:var(--suave);font-size:12px}
+textarea{min-height:420px;font-family:Georgia,serif;line-height:1.6}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--verde-o);color:#fff;padding:.7rem 1.2rem;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.ver{opacity:1}
+footer{text-align:center;color:var(--suave);font-size:.85rem;padding:0 1rem 2rem}
+@media print{header,nav,.fila,footer,#toast{display:none!important}section{display:none!important}#informe{display:block!important;box-shadow:none;border:0}textarea{border:0;min-height:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap marca"><div class="logo">🌿</div><div><h1>Eco Lab</h1><p>Registra, grafica e informa tus mediciones ambientales</p></div></div></header>
+<main>
+<nav aria-label="Secciones">
+<button class="on" data-t="registro"><span>📝</span>Registro</button>
+<button data-t="graficos"><span>📈</span>Gráficos</button>
+<button data-t="informe"><span>📄</span>Informe</button>
+</nav>
+
+<section id="registro" class="on">
+<h2>Registro de datos ambientales</h2>
+<p>1. Elige el medio que vas a medir:</p>
+<div class="medios">
+<button class="medio on" data-m="agua"><span>💧</span>Agua</button>
+<button class="medio" data-m="aire"><span>🌬️</span>Aire</button>
+<button class="medio" data-m="suelo"><span>🌱</span>Suelo</button>
+</div>
+<p>2. Anota las mediciones (deja vacío lo que no mediste):</p>
+<div class="campos" id="campos"></div>
+<div class="fila"><button class="btn" id="guardar">💾 Guardar medición</button><button class="btn sec" id="ejemplo">🧪 Cargar datos de ejemplo</button></div>
+<h2 style="margin-top:1.6rem">Mediciones guardadas</h2>
+<div class="tabla" id="tabla"></div>
+<div class="fila"><button class="btn sec" id="csv">⬇️ Descargar CSV</button><button class="btn pel" id="borrar">🗑️ Borrar todo</button></div>
+<p class="aviso">Tus datos se guardan solo en este dispositivo (navegador). Descarga el CSV para respaldarlos.</p>
+</section>
+
+<section id="graficos">
+<h2>Gráficos automáticos</h2>
+<div class="campos">
+<label>Medio<select id="gm"></select></label>
+<label>Parámetro<select id="gp"></select></label>
+</div>
+<div class="stats" id="stats"></div>
+<div class="grafico" id="grafico"></div>
+</section>
+
+<section id="informe">
+<h2>Asistente de informes</h2>
+<div class="campos">
+<label>Título del estudio<input id="it" placeholder="Ej.: Calidad del agua del río local"></label>
+<label>Autor(es)<input id="ia" placeholder="Tu nombre y curso"></label>
+<label>Lugar de estudio<input id="il" placeholder="Ej.: Laguna del campus"></label>
+<label>Medio<select id="im"></select></label>
+</div>
+<label style="margin-top:.8rem">Objetivo del estudio<textarea id="io" style="min-height:70px" placeholder="¿Qué quieres averiguar?"></textarea></label>
+<div class="fila"><button class="btn" id="gen">✨ Preparar borrador</button></div>
+<label style="margin-top:1rem">Borrador (puedes editarlo)<textarea id="borrador" placeholder="Pulsa «Preparar borrador» para generar el informe."></textarea></label>
+<div class="fila"><button class="btn sec" id="copiar">📋 Copiar</button><button class="btn sec" id="desc">⬇️ Descargar .md</button><button class="btn sec" id="imp">🖨️ Imprimir / PDF</button></div>
+<p class="aviso">Es un borrador para revisar: verifica los datos, compara con la norma que use tu curso y redacta tus propias conclusiones.</p>
+</section>
+</main>
+<footer>Eco Lab · Proyecto educativo de ciencias ambientales</footer>
+<div id="toast" role="status"></div>
+
+<script>
+const MEDIOS={
+agua:{n:"Agua",i:"💧",p:{ph:{n:"pH",u:"",min:0,max:14,r:[6.5,8.5]},temp:{n:"Temperatura",u:"°C",min:-5,max:60},turb:{n:"Turbidez",u:"NTU",min:0,max:1000,r:[0,5]},cond:{n:"Conductividad",u:"µS/cm",min:0,max:10000}}},
+aire:{n:"Aire",i:"🌬️",p:{temp:{n:"Temperatura",u:"°C",min:-30,max:55},hum:{n:"Humedad relativa",u:"%",min:0,max:100},pm25:{n:"PM2.5",u:"µg/m³",min:0,max:1000,r:[0,15]},ica:{n:"Índice de calidad del aire (ICA)",u:"",min:0,max:500,r:[0,50]}}},
+suelo:{n:"Suelo",i:"🌱",p:{ph:{n:"pH",u:"",min:0,max:14,r:[6,7.5]},temp:{n:"Temperatura",u:"°C",min:-10,max:70},hum:{n:"Humedad",u:"%",min:0,max:100},cond:{n:"Conductividad",u:"dS/m",min:0,max:50}}}};
+const $=s=>document.querySelector(s);
+let medio="agua",datos=[];
+try{datos=JSON.parse(localStorage.getItem("ecolab")||"[]")}catch(e){}
+const guardarLS=()=>{try{localStorage.setItem("ecolab",JSON.stringify(datos))}catch(e){aviso("No se pudo guardar en este navegador.")}};
+function aviso(t){const x=$("#toast");x.textContent=t;x.classList.add("ver");setTimeout(()=>x.classList.remove("ver"),2200)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=n=>(Math.round(n*100)/100).toLocaleString("es");
+const ahora=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)};
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button,section").forEach(e=>e.classList.remove("on"));
+ b.classList.add("on");$("#"+b.dataset.t).classList.add("on");
+ if(b.dataset.t==="graficos")dibujar();window.scrollTo({top:0,behavior:"smooth"})});
+
+function campos(){
+ const m=MEDIOS[medio];
+ let h=`<label>Fecha y hora<input type="datetime-local" id="f" value="${ahora()}"></label><label>Lugar o punto de muestreo<input id="lugar" placeholder="Ej.: Punto 1"></label>`;
+ for(const[k,p]of Object.entries(m.p))h+=`<label>${p.n} ${p.u?`<small>(${p.u})</small>`:""}<input type="number" inputmode="decimal" step="any" id="c_${k}" min="${p.min}" max="${p.max}"></label>`;
+ h+=`<label>Observaciones<input id="obs" placeholder="Clima, olor, color…"></label>`;
+ $("#campos").innerHTML=h}
+document.querySelectorAll(".medio").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".medio").forEach(x=>x.classList.remove("on"));b.classList.add("on");medio=b.dataset.m;campos()});
+
+$("#guardar").onclick=()=>{
+ const m=MEDIOS[medio],v={};
+ for(const[k,p]of Object.entries(m.p)){const e=$("#c_"+k);if(e.value==="")continue;const n=parseFloat(e.value);
+  if(isNaN(n)||n<p.min||n>p.max){aviso(`${p.n}: usa un valor entre ${p.min} y ${p.max}.`);e.focus();return}v[k]=n}
+ if(!Object.keys(v).length){aviso("Escribe al menos una medición.");return}
+ datos.push({id:Date.now(),medio,f:$("#f").value||ahora(),lugar:$("#lugar").value.trim()||"Sin lugar",obs:$("#obs").value.trim(),v});
+ guardarLS();campos();tabla();aviso("Medición guardada ✔")};
+
+$("#ejemplo").onclick=()=>{
+ const b=Date.now(),L=["Punto 1","Punto 2"],add=(medio,i,l,v)=>{const d=new Date(b-(6-i)*864e5);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());datos.push({id:b+datos.length,medio,f:d.toISOString().slice(0,16),lugar:l,obs:"Dato de ejemplo",v})};
+ const ag=[[7.1,18.2,3.1],[7.3,18.9,2.8],[6.9,19.4,4.5],[7.4,18.1,3.9],[7.0,20.2,6.2],[7.2,19.7,5.1]];
+ ag.forEach((a,i)=>add("agua",i,L[i%2],{ph:a[0],temp:a[1],turb:a[2]}));
+ [[12,41],[18,50],[25,63],[14,45],[30,70],[20,55]].forEach((a,i)=>add("aire",i,L[i%2],{pm25:a[0],ica:a[1]}));
+ [[6.4,22],[6.8,25],[6.2,19],[7.0,27],[6.6,24],[6.5,23]].forEach((a,i)=>add("suelo",i,L[i%2],{ph:a[0],hum:a[1]}));
+ guardarLS();tabla();aviso("Datos de ejemplo cargados")};
+
+function tabla(){
+ if(!datos.length){$("#tabla").innerHTML='<div class="vacio">🍃 Aún no hay mediciones. Elige un medio y guarda la primera.</div>';return}
+ let h="<table><thead><tr><th>Fecha</th><th>Medio</th><th>Lugar</th><th>Mediciones</th><th></th></tr></thead><tbody>";
+ [...datos].sort((a,b)=>b.f.localeCompare(a.f)).forEach(d=>{
+  const m=MEDIOS[d.medio];
+  h+=`<tr><td>${esc(d.f.replace("T"," "))}</td><td>${m.i} ${m.n}</td><td>${esc(d.lugar)}</td><td>${Object.entries(d.v).map(([k,x])=>`${m.p[k].n}: <b>${fmt(x)}</b> ${m.p[k].u}`).join("<br>")}</td><td><button class="btn pel" style="padding:.3rem .7rem;min-height:36px" data-del="${d.id}" aria-label="Eliminar medición">✕</button></td></tr>`});
+ $("#tabla").innerHTML=h+"</tbody></table>"}
+$("#tabla").onclick=e=>{const id=e.target.dataset.del;if(!id)return;datos=datos.filter(d=>d.id!=id);guardarLS();tabla();aviso("Medición eliminada")};
+$("#borrar").onclick=()=>{if(!datos.length)return;if(confirm("¿Borrar TODAS las mediciones? No se puede deshacer.")){datos=[];guardarLS();tabla()}};
+$("#csv").onclick=()=>{
+ if(!datos.length){aviso("No hay datos para descargar.");return}
+ const rows=[["fecha","medio","lugar","parametro","unidad","valor","observaciones"]];
+ datos.forEach(d=>Object.entries(d.v).forEach(([k,x])=>{const p=MEDIOS[d.medio].p[k];rows.push([d.f,MEDIOS[d.medio].n,d.lugar,p.n,p.u,x,d.obs])}));
+ bajar("eco-lab-datos.csv","\ufeff"+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n"),"text/csv")};
+function bajar(n,t,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:tipo+";charset=utf-8"}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+/* Gráficos */
+function llenarMedios(){["#gm","#im"].forEach(s=>$(s).innerHTML=Object.entries(MEDIOS).map(([k,m])=>`<option value="${k}">${m.i} ${m.n}</option>`).join(""))}
+function llenarParams(){const m=MEDIOS[$("#gm").value];$("#gp").innerHTML=Object.entries(m.p).map(([k,p])=>`<option value="${k}">${p.n}</option>`).join("")}
+$("#gm").onchange=()=>{llenarParams();dibujar()};$("#gp").onchange=dibujar;
+function serie(med,par){return datos.filter(d=>d.medio===med&&d.v[par]!==undefined).sort((a,b)=>a.f.localeCompare(b.f))}
+function est(a){const s=a.reduce((x,y)=>x+y,0),m=s/a.length;return{n:a.length,min:Math.min(...a),max:Math.max(...a),prom:m,sd:a.length>1?Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/(a.length-1)):0}}
+function dibujar(){
+ const med=$("#gm").value,par=$("#gp").value,p=MEDIOS[med].p[par],s=serie(med,par);
+ if(!s.length){$("#stats").innerHTML="";$("#grafico").innerHTML=`<div class="vacio">📊 No hay datos de ${p.n.toLowerCase()} en ${MEDIOS[med].n.toLowerCase()}. Regístralos o carga el ejemplo.</div>`;return}
+ const vals=s.map(d=>d.v[par]),e=est(vals);
+ $("#stats").innerHTML=[["Datos",e.n],["Promedio",fmt(e.prom)],["Mínimo",fmt(e.min)],["Máximo",fmt(e.max)],["Desv. est.",fmt(e.sd)]].map(([a,b])=>`<div class="stat">${a}<b>${b}</b>${a!=="Datos"&&p.u?p.u:""}</div>`).join("");
+ const W=640,H=320,L=52,R=16,T=20,B=56;
+ let lo=Math.min(...vals,p.r?p.r[0]:Infinity),hi=Math.max(...vals,p.r?p.r[1]:-Infinity);
+ if(lo===hi){lo-=1;hi+=1}const pad=(hi-lo)*.1;lo-=pad;hi+=pad;if(p.min===0&&lo<0)lo=0;
+ const X=i=>L+(s.length===1?(W-L-R)/2:i*(W-L-R)/(s.length-1)),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Gráfico de ${p.n}" style="min-width:420px">`;
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="var(--linea)"/><text x="${L-6}" y="${y+4}" text-anchor="end">${fmt(v)}</text>`}
+ if(p.r)g+=`<rect x="${L}" y="${Y(Math.min(p.r[1],hi))}" width="${W-L-R}" height="${Math.max(0,Y(Math.max(p.r[0],lo))-Y(Math.min(p.r[1],hi)))}" fill="#0f8a4f" opacity=".13"/><text x="${W-R-4}" y="${Y(Math.min(p.r[1],hi))+14}" text-anchor="end" style="fill:var(--verde)">rango de referencia</text>`;
+ g+=`<polyline fill="none" stroke="var(--azul)" stroke-width="3" stroke-linejoin="round" points="${vals.map((v,i)=>X(i)+","+Y(v)).join(" ")}"/>`;
+ s.forEach((d,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(d.v[par])}" r="5.5" fill="var(--verde)" stroke="#fff" stroke-width="2"><title>${esc(d.f.replace("T"," "))} · ${esc(d.lugar)}: ${fmt(d.v[par])} ${p.u}</title></circle>`;
+  if(s.length<=10||i%Math.ceil(s.length/8)===0)g+=`<text x="${X(i)}" y="${H-B+18}" text-anchor="middle">${d.f.slice(5,10).split("-").reverse().join("/")}</text>`});
+ g+=`<text x="14" y="${H/2}" transform="rotate(-90 14 ${H/2})" text-anchor="middle">${p.n}${p.u?" ("+p.u+")":""}</text><text x="${W/2}" y="${H-8}" text-anchor="middle">Fecha de la medición</text></svg>`;
+ $("#grafico").innerHTML=g}
+
+/* Informe */
+function resumen(med){
+ const m=MEDIOS[med],out=[];
+ for(const[k,p]of Object.entries(m.p)){const s=serie(med,k);if(!s.length)continue;const e=est(s.map(d=>d.v[k]));out.push({k,p,e,s})}
+ return out}
+$("#gen").onclick=()=>{
+ const med=$("#im").value,m=MEDIOS[med],r=resumen(med);
+ if(!r.length){aviso("Primero registra datos de "+m.n.toLowerCase()+".");return}
+ const t=$("#it").value.trim()||"Estudio de calidad ambiental: "+m.n.toLowerCase(),a=$("#ia").value.trim()||"[Autor(es)]",l=$("#il").value.trim()||"[lugar de estudio]",o=$("#io").value.trim();
+ const todas=r.flatMap(x=>x.s),fechas=todas.map(d=>d.f).sort(),lugares=[...new Set(todas.map(d=>d.lugar))],n=new Set(todas.map(d=>d.id)).size;
+ const d1=fechas[0].slice(0,10),d2=fechas[fechas.length-1].slice(0,10);
+ let x=`# ${t}\n\n**Autor(es):** ${a}\n**Fecha:** ${new Date().toLocaleDateString("es")}\n\n## 1. Introducción\n\nEl monitoreo de ${m.n.toLowerCase()} permite conocer su estado y detectar cambios que afecten a los ecosistemas y a las personas. Este informe presenta mediciones realizadas en ${l}, con el fin de ${o||"[describe el objetivo del estudio]"}.\n\n## 2. Metodología\n\nSe realizaron ${n} mediciones de ${m.n.toLowerCase()} entre el ${d1} y el ${d2}, en ${lugares.length} punto(s) de muestreo: ${lugares.join(", ")}. Los parámetros medidos fueron: ${r.map(y=>y.p.n+(y.p.u?" ("+y.p.u+")":"")).join(", ")}. Los datos se registraron y graficaron con la herramienta Eco Lab. [Agrega aquí los instrumentos, el procedimiento de toma de muestras y la calibración usados.]\n\n## 3. Resultados\n\n`;
+ r.forEach(y=>{x+=`- **${y.p.n}**: promedio ${fmt(y.e.prom)} ${y.p.u}, mínimo ${fmt(y.e.min)}, máximo ${fmt(y.e.max)} (n = ${y.e.n}${y.e.n>1?", desviación estándar "+fmt(y.e.sd):""}).\n`});
+ x+=`\n[Inserta aquí los gráficos generados en la sección «Gráficos».]\n\n## 4. Conclusiones preliminares\n\n`;
+ r.forEach(y=>{
+  if(y.p.r){const[a1,b1]=y.p.r,f=y.s.filter(d=>d.v[y.k]<a1||d.v[y.k]>b1).length;
+   x+=`- ${y.p.n}: ${f===0?"todas las mediciones estuvieron":f+" de "+y.e.n+" mediciones estuvieron fuera"} del rango de referencia orientativo (${a1} a ${b1} ${y.p.u}).\n`}
+  else{const v=y.s.map(d=>d.v[y.k]),dif=v[v.length-1]-v[0];x+=`- ${y.p.n}: ${y.e.n>1?(Math.abs(dif)<y.e.sd*.5?"se mantuvo relativamente estable":dif>0?"mostró una tendencia al aumento":"mostró una tendencia a la disminución")+" entre la primera y la última medición.":"solo hay una medición; se necesitan más datos."}\n`}});
+ x+=`\nEstos resultados son preliminares y dependen del número de muestras. Los rangos de referencia son orientativos: contrástalos con la normativa que corresponda a tu estudio. [Añade tus propias interpretaciones y recomendaciones.]\n`;
+ $("#borrador").value=x;aviso("Borrador listo para revisar")};
+$("#copiar").onclick=async()=>{const v=$("#borrador").value;if(!v)return;try{await navigator.clipboard.writeText(v);aviso("Copiado ✔")}catch(e){$("#borrador").select();aviso("Selecciona y copia manualmente")}};
+$("#desc").onclick=()=>{const v=$("#borrador").value;if(!v){aviso("Primero prepara el borrador.");return}bajar("informe-eco-lab.md",v,"text/markdown")};
+$("#imp").onclick=()=>{if(!$("#borrador").value){aviso("Primero prepara el borrador.");return}try{window.print()}catch(e){}};
+
+llenarMedios();llenarParams();campos();tabla();
+</script>
+</body>
+</html>
